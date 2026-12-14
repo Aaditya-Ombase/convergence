@@ -25,41 +25,71 @@ footer{padding:55px 3% 20px}.footer-top{display:flex;gap:40px;align-items:flex-s
 .hero h1 em,h2 em,.intro h2 em,.page-heading em,.mentor-scribble{font-family:Satoshi,Arial,sans-serif;font-style:italic;font-weight:400;letter-spacing:-.04em}
 
 .contact-email{font-weight:700;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+
 /* Landing.svg */
-.site:has(.landing-bar){padding-top:clamp(16px,3vw,48px)}
-.site:has(.landing-bar):not(.dark){--paper:#f7f3e8;background:var(--paper)}
-.site .header.landing-bar{
- width:min(80%,1180px);margin:0 auto;height:clamp(58px,5vw,74px);
- padding-inline:clamp(18px,2.4vw,40px);border:0;border-radius:30px;
- background:#ed6039;color:#21160f;
+.site:has(.landing-bar){
+ --sun:#ed6039;--paper:#f7f3e8;--ink:#241c15;color:var(--ink);
+ min-height:100svh;padding:clamp(16px,3vh,38px) 0 36px;
+ background:radial-gradient(ellipse 82% 58% at 50% 104%,#ed6039 0%,#ffb47f 48%,transparent 100%),var(--paper);
 }
-.site .landing-bar .header-note{display:none}
-.site .landing-bar :is(.small-brand,.menu-trigger,.theme-button){color:inherit}
-.site .landing-bar .brand-mark i,.site .landing-bar .menu-trigger i{background:currentColor}
-.landing-intro{width:min(82%,1220px);margin:clamp(44px,4.8vw,82px) auto 0;text-align:center}
+.site.dark:has(.landing-bar){--paper:#191713;--ink:#fff7e6}
+.site .header.landing-bar{width:min(84%,1130px);margin:0 auto;height:clamp(54px,7vh,70px);padding:0 22px;border:0;border-radius:32px;background:var(--sun);color:#21160f;gap:12px}
+.site .landing-bar :is(nav,.small-brand span,.header-note){display:none}
+.site .landing-bar .theme-button{margin-left:auto}
+.site .landing-bar :is(.mobile-menu,.theme-button){display:grid;place-items:center;border-color:#27180955;color:inherit}
+.site:has(.landing-bar) .mobile-links{display:flex;flex-wrap:wrap;justify-content:center;padding:22px;gap:20px}
+.landing-intro{width:min(86%,1160px);margin:clamp(38px,6vh,80px) auto 0;text-align:center}
 .site .landing-intro h1{width:90%;margin:auto;line-height:1}
 .landing-intro h1 img{display:block;width:100%;height:auto}
-.site .landing-intro p{max-width:58ch;margin:clamp(20px,2vw,34px) auto 0;font-size:clamp(17px,1.45vw,23px);line-height:1.42;text-wrap:balance}
-.landing-links{display:flex;justify-content:center;gap:16px;margin:clamp(25px,2.6vw,44px) auto clamp(36px,3.6vw,60px)}
-.landing-links a{display:inline-flex;align-items:center;justify-content:center;gap:14px;width:clamp(212px,17vw,270px);min-height:clamp(52px,4.5vw,68px);border-radius:30px;background:#ed6039;color:#21160f;font-size:17px;font-weight:600}
-.landing-links a:hover{background:var(--ink);color:var(--paper)}
-.landing-links a:focus-visible,.site .landing-bar :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.landing-intro .workshop-art{overflow:hidden;border:clamp(9px,1.8vw,28px) solid #ed6039;border-radius:clamp(20px,2.5vw,40px);padding-top:3%;background:#f7f3e8}
-@media(max-width:720px){
- .site .header.landing-bar,.landing-intro{width:92%}
+.site .landing-intro p{max-width:48ch;margin:clamp(17px,2.4vh,32px) auto 0;font-size:clamp(17px,1.5vw,22px);line-height:1.4;text-wrap:balance}
+.landing-links{display:flex;justify-content:center;gap:14px;margin:clamp(20px,3vh,38px) auto clamp(34px,5vh,68px)}
+.landing-links a{display:flex;align-items:center;justify-content:center;gap:14px;width:min(46%,225px);min-height:clamp(50px,6.5vh,64px);border-radius:36px;background:var(--sun);color:#21160f;font-size:17px;font-weight:600;transition:transform .2s}
+.landing-links a+a{background:transparent;border:1.5px solid var(--sun);color:inherit}
+.landing-links a:hover{transform:translateY(-3px)}
+.plan{max-width:1040px;margin:auto;background:#fffaf0;color:#272017;text-align:left;padding:clamp(18px,2vw,34px) 4%;border:clamp(8px,1.15vw,18px) solid var(--sun);border-radius:32px;box-shadow:0 22px 56px #70220624}
+.plan-top,.stepper,.metric{display:flex;align-items:center}
+.plan-top{justify-content:space-between;border-bottom:1px solid #ded8cb;padding-bottom:16px}
+.site .plan h2{font-size:clamp(22px,2.1vw,34px);line-height:1.1;letter-spacing:-.04em;margin:0}
+.stepper{font-weight:600;font-size:16px;gap:10px}
+.stepper span{min-width:65px;text-align:center}
+.stepper button{display:grid;place-items:center;border-radius:50%;border:1px solid #ccc1af;width:40px;height:40px;background:transparent;color:inherit}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepper button:enabled:hover{background:#ffdfca}
+.plan-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.visuals{display:grid;grid-template-columns:1.9fr 1fr;margin-top:20px}
+.lesson-plot{padding-right:9%;border-right:1px solid #ded8cb}
+.project-plot{text-align:center}
+.metric{gap:10px;align-items:baseline;font-size:18px}
+.metric span{font:600 clamp(36px,3.5vw,56px)/1 Clash,sans-serif;letter-spacing:-.04em}
+.project-plot .metric{justify-content:center}
+.bars{display:flex;align-items:flex-end;justify-content:space-around;height:clamp(95px,13vh,158px);margin:27px 0 34px;background:repeating-linear-gradient(to top,#e6dfd3 0 1px,transparent 1px 33.33%)}
+.bars div{width:12%;position:relative;text-align:center}
+.bars i{display:block;height:100%;border-radius:9px 9px 0 0;background:linear-gradient(#ee5d32,#ffb277);transform-origin:bottom;animation:grow .75s backwards;transition:opacity .32s}
+.bars small,.bars b{position:absolute;left:0;width:100%;font-size:13px}
+.bars small{top:-22px;font-weight:bold}
+.bars b{bottom:-21px;font-weight:400}
+.project-plot svg{display:block;height:clamp(136px,calc(13vh + 41px),199px);max-width:100%;margin:10px auto}
+.project-plot circle{animation:segment .45s backwards;transition:stroke .35s}
+.project-plot text{font:bold 19px Satoshi,sans-serif;fill:#272017}
+.plot-caption{font-size:14px;color:#62584e}
+@keyframes segment{from{opacity:0;stroke-dashoffset:56}}
+@keyframes grow{from{transform:scaleY(0)}}
+@media(max-width:680px){
+ .site .header.landing-bar,.landing-intro{width:93%}
  .site .landing-intro h1{width:100%}
- .site .landing-intro p{padding-inline:3%}
- .landing-links{gap:9px}
- .landing-links a{font-size:clamp(13px,3.6vw,16px);gap:5px;width:49%}
- .landing-links svg{width:15px}
- .landing-intro .workshop-art img{width:145%;max-width:none;margin-left:-22.5%}
+ .landing-links a{font-size:14px;gap:6px}
+ .plan{border-radius:23px}
+ .site .plan h2{max-width:8ch;font-size:20px}
+ .stepper{gap:3px;font-size:14px}
+ .stepper button{width:34px;height:34px}
+ .stepper span{min-width:52px}
+ .visuals{grid-template-columns:56% 44%}
+ .metric{gap:4px;font-size:14px}
+ .metric span{font-size:30px}
+ .project-plot{padding-left:8%}
+ .plot-caption{font-size:12px;text-align:center;text-wrap:balance}
+ .bars small,.bars b{font-size:11px}
 }
-@media(max-width:369px){.landing-links{flex-direction:column;align-items:center}.landing-links a{width:90%}}
-
-.landing-intro .workshop-art{margin:0}
-.landing-intro .workshop-art img{display:block;width:100%;height:auto}
-.site .landing-bar nav,.site .landing-bar .small-brand span{display:none}
-.site .landing-bar .theme-button{margin-left:auto}
-.site .landing-bar .mobile-menu{display:grid;place-items:center}
-.site:has(.landing-bar) .mobile-links{display:flex;flex-direction:column;padding:24px 10%;gap:16px}
-@media(max-width:720px){.landing-intro .workshop-art img{width:145%}}
+@media(prefers-reduced-motion:reduce){
+ .plan *,.landing-links a{animation:none!important;transition:none!important}
+}
